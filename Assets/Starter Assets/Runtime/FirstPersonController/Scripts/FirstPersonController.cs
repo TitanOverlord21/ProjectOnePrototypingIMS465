@@ -123,11 +123,13 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
-			if (Input.GetMouseButtonDown(0))
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
+#if ENABLE_INPUT_SYSTEM
+			if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+			{
+				Cursor.lockState = CursorLockMode.Locked;
+				Cursor.visible = false;
+			}
+#endif
 		}
 
 		private void LateUpdate()
