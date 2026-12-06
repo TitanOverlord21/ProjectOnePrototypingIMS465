@@ -3,6 +3,7 @@ using System;
 
 public class EmptyMachineScript : MonoBehaviour
 {
+    [SerializeField] private GameObject Canvas;//Finding Canvas
     private bool Fillable = false;
     private bool PlayerNear = false;
     private float NumberFilled = 0f;
@@ -34,7 +35,10 @@ public class EmptyMachineScript : MonoBehaviour
         Fillable = false;
         NumberFilled += 1f;
         if (NumberFilled >= 3f){
-            Debug.Log ("The Energy has been restored");
+            //Debug.Log ("The Energy has been restored");
+            if (Canvas != null){
+                Canvas.SetActive(true);
+            }
         }
     }
     private void OnTriggerEnter(Collider other)
